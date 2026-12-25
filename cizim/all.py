@@ -19,6 +19,12 @@ def band(pts,w=7):return line(pts,w)+line(pts,w-3.4,BD)
 def loop(h,a,kb=-1,t=.74,wd=34):
     k=ik(h,a,61,57,kb);c=lerp(h,k,t);dx,dy=k[0]-h[0],k[1]-h[1];L=math.hypot(dx,dy);n=(-dy/L*wd/2,dx/L*wd/2);p=[(c[0]-n[0],c[1]-n[1]),(c[0]+n[0],c[1]+n[1])];return line(p,12.5)+line(p,8.5,BD)
 def pad(p,q,w=17):return line([p,q],w)+line([p,q],w-5,PAD)
+# Pads that hold the legs or hips are amber, so they stand out from the dark trousers
+RO,ROd='#ffb400','#d98a00'
+def roll_(c,r=17):return f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{r}" fill="{RO}" stroke="{OL}" stroke-width="2.8"/><path d="M{c[0]-r*.72:.1f} {c[1]+r*.3:.1f}A{r*.8} {r*.8} 0 0 0 {c[0]+r*.72:.1f} {c[1]+r*.3:.1f}A{r*.95} {r*.95} 0 0 1 {c[0]-r*.72:.1f} {c[1]+r*.3:.1f}Z" fill="{ROd}"/><circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{r*.3:.1f}" fill="{ST}" stroke="{OL}" stroke-width="2"/>'
+def hpad(p,q,w=17):return line([p,q],w)+line([p,q],w-5,RO)
+# Raise a picture's number here and in index.html when it changes: phones keep files by name
+REV=dict(legext=2,legcurl=2,back=2,abd=2,lat=2)
 def bench(x,y,w,l=285):return bar([(x+16,l),(x+16,y+8)],11)+bar([(x+w-16,l),(x+w-16,y+8)],11)+rect(x,y,w,17,PAD,PADd,8)
 R={}
 def add(n,a,b):R[n+'-1'],R[n+'-2']=svg(a),svg(b)
@@ -64,12 +70,12 @@ def shp(w,e):
 add('shoulder',shp((166,112),1),shp((152,46),-1))
 def lat(w,by,e):
     m=stack(232,60,214)+bar([(253,46),(253,28),(176,28)],11)+bar([(142,280),(262,280)],11)+bar([(142,280),(142,222)],11)+rect(100,208,92,17,PAD,PADd,8)+line([(176,30),(176,by)])
-    return body((136,196),(132,122),(144,86),-8,(200,268),w,eb=e,w2=(w[0]+18,w[1]),back=m,front=rect(180,172,34,15,PAD,PADd,7)+bar([(214,180),(232,180)],9)+bar([(130,by+8),(142,by),(210,by),(222,by+8)],8))
+    return body((136,196),(132,122),(144,86),-8,(200,268),w,eb=e,w2=(w[0]+18,w[1]),back=m,front=rect(174,166,42,21,RO,ROd,9)+bar([(214,180),(232,180)],9)+bar([(130,by+8),(142,by),(210,by),(222,by+8)],8))
 add('lat',lat((154,44),44,-1),lat((160,120),120,1))
 def lx(a,ft,sw=0):
-    k=ik((136,200),a,61,57,-1);d=(a[0]-k[0],a[1]-k[1]);L=math.hypot(*d);n=(d[1]/L*sw,-d[0]/L*sw);roll=(a[0]+n[0]-d[0]/L*4,a[1]+n[1]-d[1]/L*4)
-    return sit((160,188),1,stack(34,64,200)+seat(),a=a,foot=ft,mid=bar([(k[0]+4,k[1]+14),roll],9),front=circ(roll,11)+circ((k[0]+4,k[1]+14),6,ST,0)+bar([(158,226),(158,196),(166,190)],8),w2=(166,186))
-add('legext',lx((206,256),6,17),lx((254,190),-82,17));add('legcurl',lx((254,194),-80,-17),lx((186,256),16,-17))
+    k=ik((136,200),a,61,57,-1);d=(a[0]-k[0],a[1]-k[1]);L=math.hypot(*d);n=(d[1]/L*sw,-d[0]/L*sw);roll=(a[0]+n[0]-d[0]/L*9,a[1]+n[1]-d[1]/L*9)
+    return sit((160,188),1,stack(34,64,200)+seat(),a=a,foot=ft,mid=bar([(k[0]+4,k[1]+14),roll],9),front=roll_(roll)+circ((k[0]+4,k[1]+14),6,ST,0)+bar([(158,226),(158,196),(166,190)],8),w2=(166,186))
+add('legext',lx((206,256),6,22),lx((254,190),-82,22));add('legcurl',lx((254,194),-80,-22),lx((186,256),16,-22))
 def absm(s,hd,t,w,top):
     b=stack(34,64,200)+bar([(68,280),(262,280)],11)+bar([(150,280),(150,226)],11)+rect(108,150,17,66,PAD,PADd,8,-6)+rect(110,212,92,17,PAD,PADd,8)+bar([(104,196),top,(w[0]+3,w[1]-20),sh(w,3,2)],9)
     return body((136,200),s,hd,t,(204,268),w,back=b,front='',w2=sh(w,8,0))+bar([(w[0],w[1]-13),(w[0],w[1]+13)],9)+f'<circle cx="{w[0]}" cy="{w[1]}" r="7.5" fill="{SK}" stroke="{OL}" stroke-width="2.4"/>'
@@ -89,8 +95,8 @@ def push(w):
     return body((142,156),(146,82),(156,46),4,(140,272),w,a2=(156,269),eb=1,back=b,w2=sh(w,14,0))+bar([(w[0]-12,w[1]+2),(w[0]+26,w[1]+2)],8)+f'<circle cx="{w[0]}" cy="{w[1]}" r="7.5" fill="{SK}" stroke="{OL}" stroke-width="2.4"/>'
 add('triceps',push((184,108)),push((178,164)))
 def bext(s,hd,t,w):
-    b=bar([(40,282),(250,282)],11)+bar([(84,280),(168,176)],13)+bar([(180,280),(168,190)],11)+circ((86,226),10)+bar([(76,250),(112,274)],10)
-    return body((150,162),s,hd,t,(76,248),w,T=54,S=54,kb=-1,eb=1,foot=34,back=b,a2=(84,250),mid='',front=pad((150,192),(176,166),24)+circ((92,232),9),w2=sh(w,6,3))
+    b=bar([(40,282),(250,282)],11)+bar([(84,280),(168,176)],13)+bar([(180,280),(168,190)],11)+roll_((78,222),14)+bar([(76,250),(112,274)],10)
+    return body((150,162),s,hd,t,(76,248),w,T=54,S=54,kb=-1,eb=1,foot=34,back=b,a2=(84,250),mid='',front=hpad((150,192),(176,166),25)+roll_((101,243),15),w2=sh(w,6,3))
 add('back',bext((196,220),(208,254),128,(180,236)),bext((202,108),(226,82),40,(190,136)))
 # ---- lying
 def inc(w,e):
@@ -133,7 +139,7 @@ def abd(kx,ax):
     c=160;b=stack(139,20,120,6)+bar([(70,282),(250,282)],11)+rect(122,86,76,112,PAD,PADd,12)+rect(108,196,104,20,PAD,PADd,9)+bar([(160,280),(160,216)],12)
     o=b+fhead((c,66))+ftorso(c,98,92)
     for d in(-1,1):
-        k=(c+d*kx,220);a=(c+d*ax,268);o+=bar([(c+d*20,250),(c+d*(kx+18),250),(c+d*(kx+18),226)],9)+fleg((c+d*14,196),k,a,d)+rect(c+d*(kx+20)-7,200,14,38,PAD,PADd,6)
+        k=(c+d*kx,220);a=(c+d*ax,268);o+=bar([(c+d*20,250),(c+d*(kx+18),250),(c+d*(kx+18),226)],9)+fleg((c+d*14,196),k,a,d)+rect(c+d*(kx+21)-9,197,18,44,RO,ROd,8)
     return o+farm((c-22,108),(c-46,190),1)+farm((c+22,108),(c+46,190),-1)
 add('abd',abd(19,17),abd(58,64))
 def stp(c,l,rr,drop):
