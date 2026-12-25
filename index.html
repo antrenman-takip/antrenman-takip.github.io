@@ -43,7 +43,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .seg{display:flex;background:var(--soft);border-radius:18px;padding:4px;margin:4px 0 14px}.seg button{flex:1;border-radius:14px;font-weight:600;color:var(--mut)}.seg [aria-pressed=true]{background:var(--fo);color:var(--ink);box-shadow:0 2px 8px #0f1f2022}
 /* workout */
 .stage{background:var(--f);margin:0 -20px 18px;padding:8px 20px 18px;border-radius:0 0 30px 30px}
-.bar{display:flex;align-items:center;gap:14px;min-height:48px}.bar button{width:44px;display:grid;place-items:center;border-radius:50%;margin-left:-10px}.bar div{flex:1;display:flex;gap:5px}.bar i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;background:var(--a);border-radius:3px}.bar.dk i{background:var(--line)}
+.bar{display:flex;align-items:center;gap:14px;min-height:48px}.bar button{width:44px;display:grid;place-items:center;border-radius:50%;margin-left:-10px}.bar>div:not(.mc){flex:1;display:flex;gap:5px}.bar i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;background:var(--a);border-radius:3px}.bar.dk i{background:var(--line)}
 .stage h1{font-size:27px;margin-top:4px}.stage .mut{color:var(--mut)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.two figure{margin:0;text-align:center;font-weight:600;font-size:14px}.two img{display:block;width:100%;height:min(176px,23vh);object-fit:contain;margin-bottom:8px;background:#fff;border-radius:22px;padding:10px}
 .one{position:relative;height:min(280px,31vh);background:#fff;border-radius:26px;box-shadow:inset 0 0 0 1px var(--line)}.one img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}.one .a{animation:fa 3.2s steps(1) infinite}.one .b{animation:fb 3.2s steps(1) infinite}@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}
@@ -76,6 +76,12 @@ details{border-top:1px solid var(--line)}summary{padding:15px 0;cursor:pointer;f
 .gear{position:absolute;right:10px;top:8px;width:44px;display:grid;place-items:center;border-radius:50%;z-index:1}.hero.g>img{right:20px;top:54px;width:38%;height:138px}
 .warn{background:var(--soft);border-radius:24px;padding:20px;margin-top:18px;text-align:center}.warn p{margin:8px 0 16px}.warn div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.warn button{min-height:54px;border-radius:18px;font-weight:600;background:var(--bg)}.warn .yes{background:var(--ink);color:var(--bg)}
 .new{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;align-items:center;gap:12px;background:var(--a);color:var(--on,#fff);margin:0 -20px;padding:9px 12px 9px 20px;font-weight:600;font-size:15px}.new span{flex:1}.new button{background:var(--on,#fff);color:var(--a);border-radius:14px;padding:0 18px;font-weight:700}.new button:disabled{opacity:.7}
+.pl{background:var(--soft);border-radius:26px;padding:18px;margin:4px 0 18px;text-align:center}.pl h2{overflow-wrap:anywhere}.pl input{width:100%;accent-color:var(--a);height:34px;margin:10px 0 0}.pl .tm{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.pl .ct{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}.pl .ct button{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center}.pl .ct .pp{width:68px;height:68px;background:var(--a);color:var(--on,#fff)}.pl .ct .pp svg{width:30px;height:30px}.pl .on{color:var(--at)}
+.sg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-top:1px solid var(--line)}.sg>button:first-child{text-align:left;min-height:56px;font-weight:600;overflow-wrap:anywhere}.sg small{display:block;color:var(--mut);font-weight:400;font-size:14px}.sg .cur{color:var(--at)}.sg .d{font-size:14px;font-weight:600;color:var(--mut);padding:0 4px}.sg .d.del{color:light-dark(#b3151d,#ff8b8b)}
+.addm{position:relative;display:grid;place-items:center;min-height:56px;border-radius:18px;background:var(--a);color:var(--on,#fff);font:700 17px var(--d);cursor:pointer}.addm input{position:absolute;opacity:0;width:1px;height:1px}.addm:focus-within{outline:3px solid var(--ink)}
+.gear.m{right:54px}.bar .mc{flex:none;display:flex;gap:0;margin-right:-8px}.bar .mc button{margin:0;width:42px}
+/* no long-press menu on pictures and no copying of text; fields stay editable */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{pointer-events:none;-webkit-user-drag:none}input{-webkit-user-select:text;user-select:text}
 .wf{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;background:var(--soft);border-radius:24px;padding:16px;margin:4px 0 22px}.wf label{font-size:14px;font-weight:600;color:var(--mut);display:grid;gap:6px}.wf input{width:100%;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px "Red Hat Text",sans-serif;padding:0 14px;-webkit-appearance:none;appearance:none;text-align:left}.wf .main{grid-column:1/-1;min-height:54px}.wf p{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--at)}
 .wrow{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border-top:1px solid var(--line);min-height:54px}.wrow small{color:var(--mut);font-size:14px}.wrow b{font:700 17px var(--d)}.wrow button{font-size:14px;font-weight:600;color:var(--mut)}.wrow .del{color:light-dark(#b3151d,#ff8b8b)}
 .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 18px}.sw button{display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mut);padding:4px 0}.sw i{width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}.sw [aria-pressed=true]{color:var(--ink);font-weight:600}.sw [aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--ink)}
@@ -86,7 +92,7 @@ details{border-top:1px solid var(--line)}summary{padding:15px 0;cursor:pointer;f
 <script>try{const g=k=>JSON.parse(localStorage.getItem("koc."+k)),h=document.documentElement.dataset;if(g("theme"))h.theme=g("theme");if(g("renk"))h.c=g("renk")}catch{}</script>
 </head>
 <body>
-<main id="app"></main>
+<main id="app"></main><audio id="au" preload="auto"></audio>
 <script>
 {
 // Program. Ids key the saved sets and the pic/ files: keep them.
@@ -133,7 +139,7 @@ const num=v=>Number.isFinite(+v)?+v:0,fmt=v=>num(v).toLocaleString('tr-TR',{maxi
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)},gap=s=>Math.round((pd(ymd(new Date()))-pd(s))/864e5);
 const LS={get(k,f){try{return JSON.parse(localStorage.getItem('koc.'+k))??f}catch{return f}},set(k,v){try{localStorage.setItem('koc.'+k,JSON.stringify(v))}catch{}}};
-const VER=7; // set by release.py
+const VER=8; // set by release.py
 const FRESH={wd:null,step:'home',cmp:7,exd:null,ask:false,per:'w',off:0,cal:null,sel:null,hday:null,day:null,late:[],ok:null,kg:{},rest:0,last:null,pick:false};
 let all=LS.get('all',{}),pend=null,note='',wv=null,werr='',lock=null,ui={...FRESH,...LS.get('ui2',{})},name=LS.get('name',null),draft='',ac=null,delAsk=null;
 // ---- Data
@@ -177,6 +183,40 @@ function plan(x){if(ui.kg[x.id]!=null)return{kg:ui.kg[x.id],t:''};
 function put(id,s){if(s)all[id]=s;else delete all[id];LS.set('all',all)}
 function showSync(){const e=$('sync');if(!e)return;const b=LS.get('backup',0),old=list().length>3&&Date.now()-b>30*864e5;
  e.textContent=old?'Kayıtların bu telefonda. Bir yedek al: Ayarlar, Yedekle.':'Kayıtların bu telefonda saklanıyor.'+(b?' Son yedek: '+longD(new Date(b),{day:'numeric',month:'long'})+'.':'')}
+// ---- Music: her own files, kept in this browser's IndexedDB (m = name and size, d = the file). Nothing is uploaded.
+const au=$('au');let songs=[],cur=null,url='',nxt=null,mq=[],shuf=LS.get('shuf',false),busy='',mdb=null,bad=0,drag=false;
+const rq=q=>new Promise((y,n)=>{q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)});
+async function mopen(){if(mdb)return mdb;const q=indexedDB.open('takip-muzik',1);q.onupgradeneeded=()=>{q.result.createObjectStore('m',{keyPath:'id'});q.result.createObjectStore('d')};return mdb=await rq(q)}
+const mget=async id=>rq((await mopen()).transaction('d').objectStore('d').get(id));
+async function mload(){try{songs=(await rq((await mopen()).transaction('m').objectStore('m').getAll())).sort((a,b)=>a.name.localeCompare(b.name,'tr'));mix();if(songs.length)render()}catch{}}
+function mix(){mq=songs.map(x=>x.id);if(shuf)for(let i=mq.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mq[i],mq[j]]=[mq[j],mq[i]]}}
+const after=(id,d=1)=>mq.length?mq[(mq.indexOf(id)+d+mq.length)%mq.length]:null,song=id=>songs.find(x=>x.id===id);
+// The next file is fetched ahead, so it can start the moment the last one ends, also with the screen off
+async function ahead(){const id=after(cur);if(!id||id===cur||nxt?.id===id)return;try{const b=await mget(id);if(nxt)URL.revokeObjectURL(nxt.url);nxt={id,url:URL.createObjectURL(b)}}catch{}}
+const sess=t=>{try{navigator.audioSession.type=t}catch{}};
+function begin(id,u){if(url&&url!==u)URL.revokeObjectURL(url);cur=id;url=u;LS.set('song',id);sess('playback');au.src=u;au.play().catch(()=>{});
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:song(id)?.name||'Müzik',artist:'Antrenman Takip',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch{}}
+async function msong(id){if(nxt?.id===id){const u=nxt.url;nxt=null;return begin(id,u)}try{const b=await mget(id);if(b)begin(id,URL.createObjectURL(b))}catch{note='Şarkı açılamadı.';render()}}
+function fail(){note='“'+(song(cur)?.name||'Şarkı')+'” çalınamıyor. Dosya korumalı veya desteklenmeyen bir türde olabilir.';if(++bad<songs.length)msong(after(cur));else render()}
+const toggle=()=>{if(!au.paused)return au.pause();if(url){sess('playback');return au.play().catch(()=>{})}const l=LS.get('song',null),id=song(l)?l:mq[0];if(id)msong(id)};
+const hop=d=>{const id=after(cur??mq[0],d);if(id)msong(id)};
+au.addEventListener('ended',()=>{const id=after(cur);if(id===cur){au.currentTime=0;au.play().catch(()=>{})}else if(id)msong(id)});
+au.addEventListener('playing',()=>{bad=0;ahead();render()});au.addEventListener('pause',()=>{if(!au.ended)render()});au.addEventListener('error',()=>{if(url)fail()});
+const mm=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+const mtime=()=>{const b=$('sk');if(!b||drag)return;b.value=au.duration?au.currentTime/au.duration*1000:0;$('t1').textContent=mm(au.currentTime);$('t2').textContent=mm(au.duration)};
+au.addEventListener('timeupdate',mtime);au.addEventListener('loadedmetadata',mtime);
+for(const[k,f]of Object.entries({play:toggle,pause:()=>au.pause(),nexttrack:()=>hop(1),previoustrack:()=>hop(-1)}))try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+async function madd(files){let n=0,dup=0,no=0;navigator.storage?.persist?.().catch(()=>{});
+ for(const f of files){if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|wav|ogg|flac)$/i.test(f.name)){no++;continue}
+  const nm=f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim()||'Şarkı';if(songs.some(x=>x.name===nm&&x.size===f.size)){dup++;continue}
+  busy='Ekleniyor: '+(n+1)+' / '+files.length;render();
+  try{const id='s'+Date.now().toString(36)+n,b=new Blob([await f.arrayBuffer()],{type:f.type||'audio/mpeg'}),t=(await mopen()).transaction(['m','d'],'readwrite');t.objectStore('m').put({id,name:nm,size:f.size});t.objectStore('d').put(b,id);
+   await new Promise((y,k)=>{t.oncomplete=y;t.onabort=t.onerror=()=>k(t.error)});songs.push({id,name:nm,size:f.size});n++}
+  catch{note='Yer kalmadı veya dosya kaydedilemedi: '+nm;break}}
+ busy='';songs.sort((a,b)=>a.name.localeCompare(b.name,'tr'));mix();if(!note)note=[n&&n+' şarkı eklendi.',dup&&dup+' şarkı zaten vardı.',no&&no+' dosya müzik değil.'].filter(Boolean).join(' ');render()}
+function mstop(){au.pause();url='';cur=null;au.removeAttribute('src');au.load()}
+async function mdel(id){const t=(await mopen()).transaction(['m','d'],'readwrite');t.objectStore('m').delete(id);t.objectStore('d').delete(id);if(cur===id)mstop();songs=songs.filter(x=>x.id!==id);mix();if(nxt?.id===id)nxt=null;render()}
+async function mclear(){mstop();songs=[];mq=[];nxt=null;try{const t=(await mopen()).transaction(['m','d'],'readwrite');t.objectStore('m').clear();t.objectStore('d').clear()}catch{}}
 // ---- Updates: version.json is asked for on opening, on return and every half hour; a newer one shows the Yenile bar
 let fresh=false,upd='',last=0;
 async function look(say){if(!say&&Date.now()-last<6e4)return;last=Date.now();
@@ -207,7 +247,9 @@ const A={
  plan(v){const d=ui.sel||today(),id='plan-'+d;put(id,planOf(d)===v?null:{plan:v,date:d});if(d===today()&&!active()){ui.day=null;ui.ok=null}},
  cmp(v){ui.cmp=+v},exd(v){ui.exd=v;ui.step='ex'},ask(){ui.ask=!ui.ask},
  // Erases every workout, plan and the name on this phone
- reset(){all={};LS.set('all',all);name=null;draft='';try{localStorage.removeItem('koc.name');localStorage.removeItem('koc.backup')}catch{}ui={...FRESH,step:'name'}},
+ reset(){mclear();all={};LS.set('all',all);name=null;draft='';try{localStorage.removeItem('koc.name');localStorage.removeItem('koc.backup')}catch{}ui={...FRESH,step:'name'}},
+ mplay(){toggle()},mnext(){hop(1)},mprev(){if(au.currentTime>4)au.currentTime=0;else hop(-1)},mshuf(){shuf=!shuf;LS.set('shuf',shuf);mix();ahead()},msong(v){note='';bad=0;if(cur===v)toggle();else msong(v)},
+ mdel(v){if(delAsk!==v)delAsk=v;else{delAsk=null;mdel(v)}},
  renew,look(){look(true)},backup,restore(){all=pend.all;name=pend.name;pend=null;LS.set('all',all);LS.set('name',name);ui={...FRESH,step:'set'};note='Yedek yüklendi.'},norestore(){pend=null},skipadd(){LS.set('skipadd',true);added=true},
  renk(v){LS.set('renk',v||null);if(v)document.documentElement.dataset.c=v;else delete document.documentElement.dataset.c},
  theme(v){LS.set('theme',v||null);if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme},
@@ -230,19 +272,20 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
  try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
  const was=ui.step+ui.ok+ui.per;A[b.dataset.a](b.dataset.v);LS.set('ui2',ui);render();if(was!==ui.step+ui.ok+ui.per)scrollTo(0,0)});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});document.addEventListener('dragstart',e=>e.preventDefault());
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='wf'){const d=$('wd').value,k=Math.round(parseFloat($('wk').value.replace(',','.'))*10)/10;werr=!/^\d{4}-\d\d-\d\d$/.test(d)||d>today()?'Bugün veya daha önceki bir tarih seç.':!(k>=30&&k<=250)?'Kilonu sayı olarak yaz, örneğin 89,5.':'';
   if(!werr){put('kg-'+d,{kg:k,date:d});ui.wd=null;wv=null;document.activeElement?.blur()}render();return}
  name=$('nm').value.trim().slice(0,30);LS.set('name',name);ui.step='home';render();scrollTo(0,0)});
-document.addEventListener('change',async e=>{if(e.target.id==='wd'){ui.wd=e.target.value;wv=null;werr='';LS.set('ui2',ui);render();return}
+document.addEventListener('change',async e=>{if(e.target.id==='mf'){note='';madd([...e.target.files]);return}if(e.target.id==='sk'){drag=false;if(au.duration)au.currentTime=e.target.value/1000*au.duration;return}if(e.target.id==='wd'){ui.wd=e.target.value;wv=null;werr='';LS.set('ui2',ui);render();return}
  if(e.target.id!=='file'||!e.target.files[0])return;try{pend=clean(JSON.parse(await e.target.files[0].text()))}catch{pend=null}note=pend?'':'Bu dosya bir Antrenman Takip yedeği değil.';render()});
-document.addEventListener('input',e=>{if(e.target.id==='nm')draft=e.target.value;if(e.target.id==='wk')wv=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='nm')draft=e.target.value;if(e.target.id==='wk')wv=e.target.value;if(e.target.id==='sk'){drag=true;$('t1').textContent=mm(e.target.value/1000*au.duration)}});
 // ---- Screens
 const B=(a,t,c='',v='',o='')=>`<button data-a="${a}" data-v="${esc(v)}" class="${c}" ${o}>${t}</button>`;
 const img=(id,n,c='')=>`<img class="${c}" src="${src(id,n)}" alt="${X[id].name}, ${n===1?'başlangıç':'bitiş'} duruşu">`;
 const tile=id=>`<img class="tile" src="${src(id,'s')}" alt="">`;
-const bar=(c='')=>{const a=active();return`<div class="bar ${c}">${B('home',ic('x'),'','','aria-label="Kapat"')}<div>${units().flat().map(i=>`<i><b style="width:${100*setsOf(a,i).length/X[i].sets}%"></b></i>`).join('')}</div></div>`};
-const I={gym:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',home:'<path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/>',rest:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',prog:'<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>',sum:'<path d="M5 20v-7M12 20V5M19 20v-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',go:'<path d="M9 5l7 7-7 7"/>'};
+const bar=(c='')=>{const a=active();return`<div class="bar ${c}">${B('home',ic('x'),'','','aria-label="Kapat"')}<div>${units().flat().map(i=>`<i><b style="width:${100*setsOf(a,i).length/X[i].sets}%"></b></i>`).join('')}</div>${songs.length?`<div class="mc">${B('mplay',ic(au.paused?'play':'pause'),'','',`aria-label="${au.paused?'Müziği çal':'Müziği durdur'}"`)}${B('mnext',ic('nx'),'','','aria-label="Sonraki şarkı"')}</div>`:''}</div>`};
+const I={gym:'<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',home:'<path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/>',rest:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',set:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',prog:'<path d="M4 17l5-5 4 3 7-8M15 7h5v5"/>',sum:'<path d="M5 20v-7M12 20V5M19 20v-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',go:'<path d="M9 5l7 7-7 7"/>',note:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',nx:'<path d="M5 5l9 7-9 7zM18 5v14" fill="currentColor"/>',pv:'<path d="M19 5l-9 7 9 7zM6 5v14" fill="currentColor"/>',sh:'<path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 5l2 2-2 2M18 15l2 2-2 2"/>'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const tabs=c=>`<nav class="tabs">${[['home','gym','Bugün'],['evde','home','Evde'],['prog','prog','Gelişim'],['cal','cal','Takvim'],['sum','sum','Özet']].map(([v,i,t])=>B('go',`<span>${ic(i)}</span>`+t,'',v,v===c?'aria-current="page"':'')).join('')}</nav>`;
 const week=()=>{const n=new Date(),m=add(n,-(n.getDay()+6)%7),L=list();return`<div class="wk">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map((q,i)=>{const t=add(m,i),d=ymd(t),ok=L.some(s=>s.date===d),p=planOf(d);return`<div class="${ok?'ok':p&&p!=='rest'?'pl':''} ${d===today()?'now':''}">${q}<b>${ok?ic('ok'):p?ic(p):t.getDate()}</b></div>`}).join('')}</div>`};
@@ -264,7 +307,7 @@ name(){return`<form class="ask"><div class="hero full"><h1>${name===null?'Merhab
  <div class="go"><button class="main">Kaydet</button>${name===null?'<button type="button" data-a="noname" class="txt">Şimdi değil</button>':''}</div></form>`},
 home(){const a=active(),l=past(),last=l[l.length-1],d=curDay(),ids=D[d],pl=planOf(today()),did=last&&gap(last.date)<1;
  const r=!a&&!ui.day&&(did||pl==='rest'||(!pl&&last&&gap(last.date)===1)),n=ids.filter(i=>setsOf(a,i).length>=X[i].sets).length;
- return`<div class="hero g">${img(HERO[d],2)}${B('go',ic('set'),'gear','set','aria-label="Ayarlar"')}<div class="copy"><p>${hey()}</p><h1>${r?'Bugün dinlen':dn(d)}</h1><p>${r?(did?'Bugünkü antrenmanın tamam. ':'')+upcoming():a?'Kaldığın yerden devam et: '+n+' / '+ids.length+' hareket bitti.':ids.length+' hareket, yaklaşık '+(isH(d)?30:d==='g2'?50:45)+' dakika'}</p></div>${week()}</div>
+ return`<div class="hero g">${img(HERO[d],2)}${B('go',ic('note'),'gear m','muz','aria-label="Müzik"')}${B('go',ic('set'),'gear','set','aria-label="Ayarlar"')}<div class="copy"><p>${hey()}</p><h1>${r?'Bugün dinlen':dn(d)}</h1><p>${r?(did?'Bugünkü antrenmanın tamam. ':'')+upcoming():a?'Kaldığın yerden devam et: '+n+' / '+ids.length+' hareket bitti.':ids.length+' hareket, yaklaşık '+(isH(d)?30:d==='g2'?50:45)+' dakika'}</p></div>${week()}</div>
  <div class="lh"><h2>${r?'Sıradaki antrenman':'Hareketler'}</h2>${a?B('finish','Bugünlük bitir','txt'):B('pick','Başka gün seç','txt')}</div>
  ${ui.pick&&!a?`<div class="seg">${DAYS.map(q=>B('day',dn(q),'',q,`aria-pressed="${q===d}"`)).join('')}</div>`:''}
  <div>${rows(ids,a)}</div><p id="sync" class="src"></p>
@@ -283,6 +326,14 @@ cal(){const t=today(),sel=ui.sel||t,[y,m]=(ui.cal||t).split('-').map(Number),f=n
  ${S.length?'':`<p class="mut">${old?'Bu gün için kayıt yok.':'Bu gün ne yapacaksın? '}</p><div class="opt">${(old?['rest']:['rest','gym','home']).map(k=>B('plan',ic(k)+{rest:'Dinlenme',gym:'Salon',home:'Evde'}[k],'',k,`aria-pressed="${p===k}"`)).join('')}</div>`}
  <div class="key2"><span><i style="background:var(--gym)"></i>Salonda yapıldı</span><span><i style="background:var(--home)"></i>Evde yapıldı</span><span><i style="background:var(--rest)"></i>Dinlenme</span><span><i style="border:2px dashed currentColor"></i>Planlandı</span></div>
  ${sel<=t?`<div class="links">${B('wday',(wOf(sel)?'Kilon: '+fmt(wOf(sel))+' kg':'Bu günkü kilonu ekle')+ic('go'),'',sel)}</div>`:''}<p id="sync" class="src"></p><div class="go">${tabs('cal')}</div>`},
+muz(){const x=song(cur)||song(LS.get('song',null)),mb=songs.reduce((a,q)=>a+num(q.size),0)/1048576;
+ return`<div class="nav">${B('go','‹','','home','aria-label="Geri"')}<h1>Müzik</h1><span style="width:44px"></span></div>
+ ${songs.length?`<div class="pl"><h2>${esc(x?.name||'Şarkı seç')}</h2><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Şarkının neresinde"><div class="tm"><span id="t1">0:00</span><span id="t2">0:00</span></div>
+ <div class="ct"><span style="width:52px"></span>${B('mprev',ic('pv'),'','','aria-label="Önceki"')}${B('mplay',ic(au.paused?'play':'pause'),'pp','',`aria-label="${au.paused?'Çal':'Durdur'}"`)}${B('mnext',ic('nx'),'','','aria-label="Sonraki"')}${B('mshuf',ic('sh'),shuf?'on':'','',`aria-label="Karışık çal" aria-pressed="${shuf}"`)}</div></div>`:'<p class="mut" style="margin-bottom:14px">Telefonundaki şarkı dosyalarını ekle. İnternetsiz çalar ve yalnızca bu telefonda kalır.</p>'}
+ ${note?`<p class="say" role="status" style="margin:0 0 14px">${esc(note)}</p>`:''}
+ <label class="addm"><span>${busy||'Şarkı ekle'}</span><input id="mf" type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.wav"${busy?' disabled':''}></label>
+ ${songs.length?`<div class="lh" style="margin:22px 0 8px"><h2>Şarkılarım</h2><span class="mut">${songs.length} şarkı, ${fmt(Math.max(1,Math.round(mb)))} MB</span></div>${songs.map(q=>`<div class="sg">${B('msong',esc(q.name)+(q.id===cur?`<small>${au.paused?'durduruldu':'çalıyor'}</small>`:''),q.id===cur?'cur':'',q.id)}${B('mdel',delAsk===q.id?'Emin misin?':'Sil','d'+(delAsk===q.id?' del':''),q.id)}</div>`).join('')}`:''}
+ <p class="src">Şarkılar yedeğe girmez. Uygulamayı silersen yeniden eklemen gerekir.</p><div class="go">${tabs('')}</div>`},
 kilo(){const l=wts(),t=today(),d=ui.wd||t,old=wOf(d),e=l.at(-1),f=l[0],p=l.at(-2),dk=x=>x>0?'+'+fmt(x)+' kg':x<0?'−'+fmt(-x)+' kg':'aynı',R=x=>Math.round(x*10)/10;
  let g='';if(l.length){const W=335,H=250,lo=Math.min(60,Math.floor(Math.min(...l.map(q=>q.kg))/10)*10),hi=Math.max(100,Math.ceil(Math.max(...l.map(q=>q.kg))/10)*10),T=q=>+pd(q.date),t0=T(f),t1=T(e),px=q=>t1===t0?(W+34)/2:44+(T(q)-t0)/(t1-t0)*(W-70),py=k=>218-(k-lo)/(hi-lo)*200;
   g=`<h2>Kilo grafiği</h2><svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${l.map(q=>sd(q.date)+' '+fmt(q.kg)+' kg').join(', ')}">${Array.from({length:(hi-lo)/10+1},(_,i)=>lo+i*10).map(k=>`<path d="M32 ${py(k)}H${W}" stroke="var(--line)"/><text class="d" x="12" y="${py(k)+4}">${k}</text>`).join('')}<polyline points="${l.map(q=>px(q)+','+py(q.kg)).join(' ')}" fill="none" stroke="var(--a)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${l.map((q,i)=>`<circle cx="${px(q)}" cy="${py(q.kg)}" r="${l.length>25?3:5}" fill="var(--a)" stroke="var(--bg)" stroke-width="2"/>${l.length<6||i===0||i===l.length-1?`<text x="${px(q)}" y="${py(q.kg)-13}">${fmt(q.kg)}</text>`:''}`).join('')}<text class="d" x="${px(f)}" y="244">${sd(f.date)}</text>${t1>t0?`<text class="d" x="${px(e)}" y="244">${sd(e.date)}</text>`:''}</svg>`}
@@ -347,7 +398,7 @@ set(){return`<div class="nav">${B('go','‹','','home','aria-label="Geri"')}<h1>
  <h2 style="margin:4px 0 0">Renk</h2><div class="sw">${[['','Kırmızı','#d62839'],['pembe','Pembe','#c7266b'],['mor','Mor','#6d3fd1'],['mavi','Mavi','#2360d8'],['yesil','Yeşil','#14793d'],['gri','Sade','var(--ink)']].map(([v,t,c])=>B('renk',`<i style="background:${c}"></i>${t}`,'',v,`aria-pressed="${(LS.get('renk',null)||'')===v}"`)).join('')}</div>
  <div class="links">${B('rename',(name?'Adın: '+esc(name):'Adını ekle')+ic('go'))}${B('backup','Yedekle'+ic('go'))}${B('look','<span>Güncellemeyi denetle <small class="mut">sürüm '+VER+'</small></span>'+ic('go'))}<label class="lb">Yedekten yükle${ic('go')}<input id="file" type="file" accept=".json,application/json"></label>${ui.ask?'':B('ask','<span class="del">Hesabı sıfırla</span>'+ic('go'))}</div>
  ${note?`<p class="say" role="status">${note}</p>`:''}${pend?`<div class="warn" role="alertdialog"><h2>Yedek yüklensin mi?</h2><p class="mut">Yedekte ${Object.values(pend.all).filter(s=>s.day).length} antrenman var. Bu telefondaki kayıtların yerine geçer.</p><div>${B('norestore','Vazgeç')}${B('restore','Evet, yükle','yes')}</div></div>`:''}
- ${ui.ask?`<div class="warn" role="alertdialog" aria-labelledby="wq"><h2 id="wq">Emin misin?</h2><p class="mut">Tüm antrenmanların, kiloların, takvim planın ve adın silinir. Bu işlem geri alınamaz.</p><div>${B('ask','Vazgeç')}${B('reset','Evet, sıfırla','yes')}</div></div>`:pend?'':'<p class="mut" style="font-size:15px">Sıfırlarsan uygulama ilk günkü gibi boş açılır.</p>'}
+ ${ui.ask?`<div class="warn" role="alertdialog" aria-labelledby="wq"><h2 id="wq">Emin misin?</h2><p class="mut">Tüm antrenmanların, kiloların, takvim planın, eklediğin şarkılar ve adın silinir. Bu işlem geri alınamaz.</p><div>${B('ask','Vazgeç')}${B('reset','Evet, sıfırla','yes')}</div></div>`:pend?'':'<p class="mut" style="font-size:15px">Sıfırlarsan uygulama ilk günkü gibi boş açılır.</p>'}
  <p id="sync" class="src" style="margin-top:28px"></p><div class="go">${tabs('')}</div>`}
 };
 let shown='';
@@ -358,12 +409,12 @@ if(!added)ui.step='add';else if(ui.step==='add')ui.step='home';
  if(ui.step==='name'&&$('nm'))return;
  if(!V[ui.step]||(!active()&&ui.step==='rest'))ui.step='home';
  const open=[...document.querySelectorAll('details[open]')].map(d=>d.dataset.id),f=document.activeElement?.dataset||{};
- $('app').dataset.mode=ui.step==='evde'||(!['cal','sum','prog','name','add','set','ex'].includes(ui.step)&&isH(ui.step==='done'?list().pop()?.day:curDay()))?'home':'gym';
+ $('app').dataset.mode=ui.step==='evde'||(!['cal','sum','prog','name','add','set','ex','muz'].includes(ui.step)&&isH(ui.step==='done'?list().pop()?.day:curDay()))?'home':'gym';
  const key=ui.step+ui.ok+ui.per+ui.exd;$('app').dataset.step=document.body.dataset.step=ui.step;document.body.dataset.mode=$('app').dataset.mode;$('app').classList.toggle('in',key!==shown);shown=key;
  $('app').innerHTML=(fresh&&!['run','reps','rest','name','add'].includes(ui.step)?`<div class="new" role="status"><span>Yeni sürüm hazır</span>${B('renew',upd||'Yenile','','',upd?'disabled':'')}</div>`:'')+V[ui.step]();
  document.querySelectorAll('details').forEach(d=>d.open=open.includes(d.dataset.id));
  if(f.a)[...document.querySelectorAll('[data-a]')].find(b=>b.dataset.a===f.a&&b.dataset.v===f.v)?.focus({preventScroll:true});
- showSync();tick();LS.set('ui2',ui);awake()}
+ showSync();tick();mtime();LS.set('ui2',ui);awake()}
 // Keep the screen on while training, so the rest timer can sound
 async function awake(){const w=['run','reps','rest'].includes(ui.step)&&!document.hidden;try{if(w&&(!lock||lock.released)){lock=1;lock=await navigator.wakeLock?.request('screen')||null}else if(!w&&lock?.release){const l=lock;lock=null;await l.release()}}catch{lock=null}}
 function beep(){try{[0,.25].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.14)})}catch{}}
@@ -373,7 +424,7 @@ function tick(){if(ui.step!=='rest')return;const s=Math.ceil((ui.rest-Date.now()
  const e=$('rt');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 render();setInterval(tick,400);[...new Set([...D[curDay()],...D[nextHome()]])].forEach(i=>['s',1,2].forEach(n=>new Image().src=src(i,n)));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lock=null;render();look()}});
-look();setInterval(look,18e5);addEventListener('online',()=>look());
+sess('transient');mload();look();setInterval(look,18e5);addEventListener('online',()=>look());
 navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
 </script>
