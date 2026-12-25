@@ -75,6 +75,7 @@ details{border-top:1px solid var(--line)}summary{padding:15px 0;cursor:pointer;f
 .day{padding:13px 0;border-top:1px solid var(--line)}.day .lh b{font-weight:600}.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pills span{background:var(--soft);border-radius:12px;padding:5px 11px;font-size:14px;font-weight:500}
 .gear{position:absolute;right:10px;top:8px;width:44px;display:grid;place-items:center;border-radius:50%;z-index:1}.hero.g>img{right:20px;top:54px;width:38%;height:138px}
 .warn{background:var(--soft);border-radius:24px;padding:20px;margin-top:18px;text-align:center}.warn p{margin:8px 0 16px}.warn div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.warn button{min-height:54px;border-radius:18px;font-weight:600;background:var(--bg)}.warn .yes{background:var(--ink);color:var(--bg)}
+.new{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;align-items:center;gap:12px;background:var(--a);color:var(--on,#fff);margin:0 -20px;padding:9px 12px 9px 20px;font-weight:600;font-size:15px}.new span{flex:1}.new button{background:var(--on,#fff);color:var(--a);border-radius:14px;padding:0 18px;font-weight:700}.new button:disabled{opacity:.7}
 .wf{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;background:var(--soft);border-radius:24px;padding:16px;margin:4px 0 22px}.wf label{font-size:14px;font-weight:600;color:var(--mut);display:grid;gap:6px}.wf input{width:100%;height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px "Red Hat Text",sans-serif;padding:0 14px;-webkit-appearance:none;appearance:none;text-align:left}.wf .main{grid-column:1/-1;min-height:54px}.wf p{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--at)}
 .wrow{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;border-top:1px solid var(--line);min-height:54px}.wrow small{color:var(--mut);font-size:14px}.wrow b{font:700 17px var(--d)}.wrow button{font-size:14px;font-weight:600;color:var(--mut)}.wrow .del{color:light-dark(#b3151d,#ff8b8b)}
 .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 18px}.sw button{display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--mut);padding:4px 0}.sw i{width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}.sw [aria-pressed=true]{color:var(--ink);font-weight:600}.sw [aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--ink)}
@@ -132,6 +133,7 @@ const num=v=>Number.isFinite(+v)?+v:0,fmt=v=>num(v).toLocaleString('tr-TR',{maxi
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)},gap=s=>Math.round((pd(ymd(new Date()))-pd(s))/864e5);
 const LS={get(k,f){try{return JSON.parse(localStorage.getItem('koc.'+k))??f}catch{return f}},set(k,v){try{localStorage.setItem('koc.'+k,JSON.stringify(v))}catch{}}};
+const VER=4; // set by release.py
 const FRESH={wd:null,step:'home',cmp:7,exd:null,ask:false,per:'w',off:0,cal:null,sel:null,hday:null,day:null,late:[],ok:null,kg:{},rest:0,last:null,pick:false};
 let all=LS.get('all',{}),pend=null,note='',wv=null,werr='',lock=null,ui={...FRESH,...LS.get('ui2',{})},name=LS.get('name',null),draft='',ac=null,delAsk=null;
 // ---- Data
@@ -175,6 +177,16 @@ function plan(x){if(ui.kg[x.id]!=null)return{kg:ui.kg[x.id],t:''};
 function put(id,s){if(s)all[id]=s;else delete all[id];LS.set('all',all)}
 function showSync(){const e=$('sync');if(!e)return;const b=LS.get('backup',0),old=list().length>3&&Date.now()-b>30*864e5;
  e.textContent=old?'Kayıtların bu telefonda. Bir yedek al: Ayarlar, Yedekle.':'Kayıtların bu telefonda saklanıyor.'+(b?' Son yedek: '+longD(new Date(b),{day:'numeric',month:'long'})+'.':'')}
+// ---- Updates: version.json is asked for on opening, on return and every half hour; a newer one shows the Yenile bar
+let fresh=false,upd='',last=0;
+async function look(say){if(!say&&Date.now()-last<6e4)return;last=Date.now();
+ try{const v=(await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v,was=fresh;fresh=v>VER;if(say)note=fresh?'':'Uygulama güncel.';if(say||fresh!==was)render()}
+ catch{if(say){note='Denetlenemedi. İnternet bağlantını kontrol et.';render()}}}
+async function renew(){upd='Yenileniyor…';render();
+ try{const g=await navigator.serviceWorker?.getRegistration();if(g){await g.update();const w=g.installing||g.waiting;
+   if(w&&w.state!=='activated')await new Promise(k=>{w.addEventListener('statechange',()=>{if(w.state==='activated'||w.state==='redundant')k()});setTimeout(k,25e3)})}
+  location.reload()}
+ catch{upd='';note='Yenilenemedi. İnternet bağlantını kontrol et.';render()}}
 // ---- Backup: one JSON file with everything, through the share sheet or as a download
 async function backup(){const f=new File([JSON.stringify({app:'antrenman-takip',v:1,name,all},null,1)],'antrenman-yedek-'+today()+'.json',{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
@@ -196,7 +208,7 @@ const A={
  cmp(v){ui.cmp=+v},exd(v){ui.exd=v;ui.step='ex'},ask(){ui.ask=!ui.ask},
  // Erases every workout, plan and the name on this phone
  reset(){all={};LS.set('all',all);name=null;draft='';try{localStorage.removeItem('koc.name');localStorage.removeItem('koc.backup')}catch{}ui={...FRESH,step:'name'}},
- backup,restore(){all=pend.all;name=pend.name;pend=null;LS.set('all',all);LS.set('name',name);ui={...FRESH,step:'set'};note='Yedek yüklendi.'},norestore(){pend=null},skipadd(){LS.set('skipadd',true);added=true},
+ renew,look(){look(true)},backup,restore(){all=pend.all;name=pend.name;pend=null;LS.set('all',all);LS.set('name',name);ui={...FRESH,step:'set'};note='Yedek yüklendi.'},norestore(){pend=null},skipadd(){LS.set('skipadd',true);added=true},
  renk(v){LS.set('renk',v||null);if(v)document.documentElement.dataset.c=v;else delete document.documentElement.dataset.c},
  theme(v){LS.set('theme',v||null);if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme},
  rename(){ui.step='name';draft=name||''},noname(){name='';LS.set('name','');ui.step='home'},pick(){ui.pick=!ui.pick},day(v){ui.day=v;ui.late=[];ui.kg={};ui.ok=null},
@@ -333,7 +345,7 @@ ex(){const x=X[ui.exd],h=x?hist(x):[];if(!h.length){ui.step='prog';return V.prog
 set(){return`<div class="nav">${B('go','‹','','home','aria-label="Geri"')}<h1>Ayarlar</h1><span style="width:44px"></span></div>
  <h2 style="margin:10px 0 4px">Görünüm</h2><div class="seg">${[['','Otomatik'],['light','Açık'],['dark','Koyu']].map(([v,t])=>B('theme',t,'',v,`aria-pressed="${(LS.get('theme',null)||'')===v}"`)).join('')}</div>
  <h2 style="margin:4px 0 0">Renk</h2><div class="sw">${[['','Kırmızı','#d62839'],['pembe','Pembe','#c7266b'],['mor','Mor','#6d3fd1'],['mavi','Mavi','#2360d8'],['yesil','Yeşil','#14793d'],['gri','Sade','var(--ink)']].map(([v,t,c])=>B('renk',`<i style="background:${c}"></i>${t}`,'',v,`aria-pressed="${(LS.get('renk',null)||'')===v}"`)).join('')}</div>
- <div class="links">${B('rename',(name?'Adın: '+esc(name):'Adını ekle')+ic('go'))}${B('backup','Yedekle'+ic('go'))}<label class="lb">Yedekten yükle${ic('go')}<input id="file" type="file" accept=".json,application/json"></label>${ui.ask?'':B('ask','<span class="del">Hesabı sıfırla</span>'+ic('go'))}</div>
+ <div class="links">${B('rename',(name?'Adın: '+esc(name):'Adını ekle')+ic('go'))}${B('backup','Yedekle'+ic('go'))}${B('look','<span>Güncellemeyi denetle <small class="mut">sürüm '+VER+'</small></span>'+ic('go'))}<label class="lb">Yedekten yükle${ic('go')}<input id="file" type="file" accept=".json,application/json"></label>${ui.ask?'':B('ask','<span class="del">Hesabı sıfırla</span>'+ic('go'))}</div>
  ${note?`<p class="say" role="status">${note}</p>`:''}${pend?`<div class="warn" role="alertdialog"><h2>Yedek yüklensin mi?</h2><p class="mut">Yedekte ${Object.values(pend.all).filter(s=>s.day).length} antrenman var. Bu telefondaki kayıtların yerine geçer.</p><div>${B('norestore','Vazgeç')}${B('restore','Evet, yükle','yes')}</div></div>`:''}
  ${ui.ask?`<div class="warn" role="alertdialog" aria-labelledby="wq"><h2 id="wq">Emin misin?</h2><p class="mut">Tüm antrenmanların, kiloların, takvim planın ve adın silinir. Bu işlem geri alınamaz.</p><div>${B('ask','Vazgeç')}${B('reset','Evet, sıfırla','yes')}</div></div>`:pend?'':'<p class="mut" style="font-size:15px">Sıfırlarsan uygulama ilk günkü gibi boş açılır.</p>'}
  <p id="sync" class="src" style="margin-top:28px"></p><p class="src" style="margin-top:0">Çizimlerin çoğu: <a href="https://github.com/everkinetic/data">Everkinetic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Renkleri değiştirilip dolgu eklendi, aynı lisansla.</p><div class="go">${tabs('')}</div>`}
@@ -348,7 +360,7 @@ if(!added)ui.step='add';else if(ui.step==='add')ui.step='home';
  const open=[...document.querySelectorAll('details[open]')].map(d=>d.dataset.id),f=document.activeElement?.dataset||{};
  $('app').dataset.mode=ui.step==='evde'||(!['cal','sum','prog','name','add','set','ex'].includes(ui.step)&&isH(ui.step==='done'?list().pop()?.day:curDay()))?'home':'gym';
  const key=ui.step+ui.ok+ui.per+ui.exd;$('app').dataset.step=document.body.dataset.step=ui.step;document.body.dataset.mode=$('app').dataset.mode;$('app').classList.toggle('in',key!==shown);shown=key;
- $('app').innerHTML=V[ui.step]();
+ $('app').innerHTML=(fresh&&!['run','reps','rest','name','add'].includes(ui.step)?`<div class="new" role="status"><span>Yeni sürüm hazır</span>${B('renew',upd||'Yenile','','',upd?'disabled':'')}</div>`:'')+V[ui.step]();
  document.querySelectorAll('details').forEach(d=>d.open=open.includes(d.dataset.id));
  if(f.a)[...document.querySelectorAll('[data-a]')].find(b=>b.dataset.a===f.a&&b.dataset.v===f.v)?.focus({preventScroll:true});
  showSync();tick();LS.set('ui2',ui);awake()}
@@ -360,7 +372,8 @@ function tick(){if(ui.step!=='rest')return;const s=Math.ceil((ui.rest-Date.now()
  const g=$('rg');if(g)g.setAttribute('stroke-dasharray',Math.max(0,Math.min(100,100*(ui.rest-Date.now())/(ui.len||9e4)))+' 100');
  const e=$('rt');if(e)e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 render();setInterval(tick,400);[...new Set([...D[curDay()],...D[nextHome()]])].forEach(i=>['s',1,2].forEach(n=>new Image().src=src(i,n)));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){lock=null;render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lock=null;render();look()}});
+look();setInterval(look,18e5);addEventListener('online',()=>look());
 navigator.storage?.persist?.().catch(()=>{});navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
 </script>
