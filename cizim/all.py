@@ -150,18 +150,34 @@ def stp(c,l,rr,drop):
     o+=f'<path d="{q}" fill="none" stroke="{OL}" stroke-width="13" stroke-linecap="round"/><path d="{q}" fill="none" stroke="{BD}" stroke-width="9" stroke-linecap="round"/>'
     return o+farm((c-22,82+y),(c-5,124+y),1)+farm((c+22,82+y),(c+7,120+y),-1)
 add('hstep',stp(140,116,164,16),stp(174,116,234,22))
-# ---- warm-up
-def fstand(arms,c=160):
-    o=fhead((c,46))+ftorso(c,78,88)
-    for d in(-1,1):o+=fleg((c+d*13,168),(c+d*18,220),(c+d*22,270),d)
-    return o+farm((c-22,88),arms[0],1)+farm((c+22,88),arms[1],-1)
-add('w1',fstand(((120,166),(200,166))),fstand(((58,72),(262,72))))
-def wsq(h,s_,hd,t,w):
-    a=(150,272);return body(h,s_,hd,t,a,w,a2=(168,269),eb=1,w2=sh(w,4,-3))
-add('w2',wsq((150,158),(150,84),(156,48),0,(166,164)),wsq((112,212),(144,144),(160,111),6,(226,144)))
-def wkn(a2,k2,f2,w,w2,e):
-    return body((150,156),(150,82),(156,46),0,(150,272),w,a2=a2,foot2=f2,w2=w2,eb=e,eb2=1)
-add('w3',wkn((162,269),-1,0,(160,166),(170,162),1),wkn((190,196),-1,14,(130,160),(186,112),1))
+# ---- machine versions of the dumbbell moves
+hand=lambda w:f'<circle cx="{w[0]}" cy="{w[1]}" r="7.5" fill="{SK}" stroke="{OL}" stroke-width="2.4"/>'
+def smith(h,s,hd,t,w):
+    a=(150,272);b=bar([(100,283),(256,283)],11)+bar([(226,283),(226,8),(176,8)],11)+bar([(182,283),(182,8)],9)
+    return body(h,s,hd,t,a,w,a2=(163,269),w2=sh(w,5,-2),back=b)+plate((182,w[1]+1),24)+hand((182,w[1]+1))
+add('mrdl',smith((150,156),(151,82),(157,46),0,(180,158)),smith((112,168),(178,136),(210,118),48,(182,212)))
+def hack(q):
+    u=(.42,.907);m=lambda p,k,n=0:(p[0]+u[0]*k-u[1]*n,p[1]+u[1]*k+u[0]*n);h=m((160,150),q);s=m(h,-74);a=(214,246);w=m(s,16,-30)
+    b=bar([(40,283),(280,283)],11)+bar([(50,40),(152,262)],12)+bar([(50,40),(50,283)],11)+bar([(152,262),(152,283)],11)+plate(m(h,-20,44),25)
+    b+=line([m(s,-16,22),m(h,16,22)],21)+line([m(s,-16,22),m(h,16,22)],16,RO)+bar([(236,283),(238,250)],10)+pad((196,274),(250,250),17)
+    r=m(s,-3,-13);return body(h,s,m(s,-37,-2),-20,a,w,kb=-1,eb=1,foot=-24,a2=sh(a,9,-5),w2=sh(w,5,-2),back=b)+roll_(r,9)+hand(w)
+add('hack',hack(0),hack(56))
+def mbi(w):
+    e=ik((132,132),w,42,42,1);p=(172,166)
+    m=bar([(196,280),(196,196)],11)+bar([p,sh(w,6,0)],9)
+    return sit(w,1,stack(34,64,200)+seat()+m,front=line([(150,152),(206,192)],19)+line([(150,152),(206,192)],14,RO))+circ(p,6,ST,0)+bar([(w[0],w[1]-12),(w[0],w[1]+12)],8)+hand(w)
+add('mbi',mbi((204,170)),mbi((180,106)))
+def inp(w,e):
+    b=stack(18,64,206)+bar([(60,282),(232,282)],11)+bar([(39,50),(39,30),(112,30)],11)+bar([(84,280),(120,232)],11)+bar([(176,280),(168,240)],11)+pad((76,140),(136,226),20)+pad((144,236),(196,232),20)
+    lv=bar([(112,30),(150,52),sh(w,2,-2)],9)
+    return body((150,212),(104,153),(88,118),-36,(206,268),w,eb=e,back=b+lv,w2=sh(w,8,-3))+bar([(w[0]-8,w[1]-10),(w[0]+8,w[1]+10)],9)+hand(w)
+add('minc',inp((146,132),1),inp((166,96),1))
+def legp1(a):
+    d=(.7071,-.7071);h=(104,226);c=(a[0]+d[0]*17,a[1]+d[1]*17);n=(.7071,.7071);p=lambda t:(c[0]+n[0]*t,c[1]+n[1]*t);m=lambda t:(c[0]+d[0]*t,c[1]+d[1]*t)
+    b=bar([(24,282),(292,282)],11)+bar([(122,280),(276,96)],13)+bar([(270,280),(270,104)],11)+bar([(60,280),(60,206)],11)+bar([(110,280),(112,250)],11)
+    b+=pad((44,146),(84,234),20)+pad((88,246),(134,250),18)+bar([m(0),m(34)],12)+plate(m(30),30)
+    return body(h,(66,162),(46,130),-34,a,(112,236),kb=-1,eb=-1,foot=-135,back=b,a2=(176,268),foot2=0,w2=(118,232),mid=line([p(-48),p(48)],15)+line([p(-48),p(48)],9.5,ST))
+add('legone',legp1((150,172)),legp1((181,141)))
 if __name__=='__main__':
     ns=sorted({k[:-2] for k in R})
     open('a.html','w').write('<body style="margin:0;background:#fff;font:13px Arial">'+''.join(f'<span style="display:inline-block;width:392px;border:1px solid #eee;box-sizing:border-box"><b>{n}</b><br>'+''.join(R[f'{n}-{i}'].replace('width="960" height="900"','width="192" height="180"') for i in(1,2))+'</span>' for n in ns))
