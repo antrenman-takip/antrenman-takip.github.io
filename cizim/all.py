@@ -150,6 +150,18 @@ def stp(c,l,rr,drop):
     o+=f'<path d="{q}" fill="none" stroke="{OL}" stroke-width="13" stroke-linecap="round"/><path d="{q}" fill="none" stroke="{BD}" stroke-width="9" stroke-linecap="round"/>'
     return o+farm((c-22,82+y),(c-5,124+y),1)+farm((c+22,82+y),(c+7,120+y),-1)
 add('hstep',stp(140,116,164,16),stp(174,116,234,22))
+# ---- warm-up
+def fstand(arms,c=160):
+    o=fhead((c,46))+ftorso(c,78,88)
+    for d in(-1,1):o+=fleg((c+d*13,168),(c+d*18,220),(c+d*22,270),d)
+    return o+farm((c-22,88),arms[0],1)+farm((c+22,88),arms[1],-1)
+add('w1',fstand(((120,166),(200,166))),fstand(((58,72),(262,72))))
+def wsq(h,s_,hd,t,w):
+    a=(150,272);return body(h,s_,hd,t,a,w,a2=(168,269),eb=1,w2=sh(w,4,-3))
+add('w2',wsq((150,158),(150,84),(156,48),0,(166,164)),wsq((112,212),(144,144),(160,111),6,(226,144)))
+def wkn(a2,k2,f2,w,w2,e):
+    return body((150,156),(150,82),(156,46),0,(150,272),w,a2=a2,foot2=f2,w2=w2,eb=e,eb2=1)
+add('w3',wkn((162,269),-1,0,(160,166),(170,162),1),wkn((190,196),-1,14,(130,160),(186,112),1))
 if __name__=='__main__':
     ns=sorted({k[:-2] for k in R})
     open('a.html','w').write('<body style="margin:0;background:#fff;font:13px Arial">'+''.join(f'<span style="display:inline-block;width:392px;border:1px solid #eee;box-sizing:border-box"><b>{n}</b><br>'+''.join(R[f'{n}-{i}'].replace('width="960" height="900"','width="192" height="180"') for i in(1,2))+'</span>' for n in ns))
