@@ -1,7 +1,7 @@
 import math
 # Original flat-colour figure: side view, joints in, SVG out. Light from the upper left.
 SK,SKd='#f0b896','#d9966f';TP,TPd='#b8324a','#8f2338';LG,LGd='#2f3444','#1f2330';HR,HRd='#3a241c','#24150f';SH,SHd='#f4f4f6','#c9ccd4';OL='#1c1d24'
-ST,STd,PAD,PADd,PL,PLd='#c3c8d1','#8b929e','#3c414d','#282c35','#2b2e36','#17181d'
+ST,STd,PAD,PADd,PL,PLd='#c3c8d1','#8b929e','#4a94f8','#2a68c8','#2b2e36','#17181d'
 def lerp(a,b,t):return(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)
 def limb(p,q,r1,r2,c,cd,side=1):
     dx,dy=q[0]-p[0],q[1]-p[1];L=math.hypot(dx,dy)or 1;ux,uy=dx/L,dy/L;nx,ny=-uy,ux;a=lambda P,r,s:(P[0]+nx*r*s,P[1]+ny*r*s)
@@ -34,17 +34,20 @@ def torso(s,h,back=1):
     sh=f'M{P(-13,-.08)}C{P(-22,.2)} {P(-15,.55)} {P(-17,.86)}Q{P(-18,1.08)} {P(-6,1.1)}C{P(-9,.7)} {P(-6,.3)} {P(-13,-.08)}Z'
     w=f'M{P(-17.5,.8)}L{P(15.5,.8)}L{P(15,1.04)}L{P(-4,1.12)}Q{P(-18,1.08)} {P(-17,.86)}Z'
     return f'<g transform="translate({s[0]} {s[1]}) rotate({ang:.1f})"><path d="{d}" fill="{TP}" stroke="{OL}" stroke-width="2.6" stroke-linejoin="round"/><path d="{sh}" fill="{TPd}" opacity=".6"/><path d="{w}" fill="{LG}" stroke="{OL}" stroke-width="2"/></g>'
+CAP,CAPd='#f6f6f8','#cdd1da'
 def head(c,ang=0,f=1):
+    # no face on purpose: hair, ear and a cap with the ponytail through the back
     return f'''<g transform="translate({c[0]} {c[1]}) rotate({ang}) scale({f} 1)">
-<path d="M-15 -13C-34 -14 -40 6 -33 26C-29 18 -24 10 -17 3Z" fill="{HR}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M-15 -10C-34 -13 -41 6 -34 27C-29 19 -24 11 -16 4Z" fill="{HR}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M-28 -2Q-33 6 -32 16" stroke="#7b5444" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 <path d="M-9 12L-8 27H6L5 15Z" fill="{SKd}" stroke="{OL}" stroke-width="2.2"/>
-<path d="M-12 -12Q-14 12 0 17Q9 20 13 13Q15 9 14.5 5L18 1.5Q15 -3 14.5 -9Q8 -19 -4 -18Z" fill="{SK}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M-15 -4C-22 -26 4 -31 14 -19Q18 -14 15.5 -9C8 -9 3 -12 0 -15C-1 -8 -5 -4 -7 1Q-9 5 -10 9Q-16 5 -15 -4Z" fill="{HR}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/>
-<path d="M-8 -21Q1 -26 9 -20" stroke="#7b5444" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<circle cx="-17" cy="-11" r="4" fill="{TP}" stroke="{OL}" stroke-width="2"/>
-<ellipse cx="-6" cy="3" rx="3.2" ry="4.4" fill="{SKd}" stroke="{OL}" stroke-width="1.6"/>
-<ellipse cx="9" cy="-1" rx="1.9" ry="2.9" fill="{OL}"/><path d="M5.5 -7Q9 -9.5 12.5 -7" stroke="{HRd}" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M8 10Q11 12 13.5 9.5" stroke="#a5483f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="4" cy="6.5" r="3.2" fill="#e98f7d" opacity=".55"/></g>'''
+<path d="M-12 -12Q-14 12 0 17Q9 20 13 13Q15.5 8 16 1Q16.500 -5 14.5 -10Z" fill="{SK}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/>
+<path d="M-16 -11L3 -11C1 -6 -4 -4 -5 1Q-6 7 -9 11Q-17 7 -16 -11Z" fill="{HR}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/>
+<ellipse cx="-4" cy="3" rx="3.4" ry="4.800" fill="{SK}" stroke="{OL}" stroke-width="2"/><path d="M-4.500 1Q-2.500 3 -4 5" stroke="{SKd}" stroke-width="1.500" fill="none"/>
+<path d="M-18 -9C-20 -33 14 -34 16 -10Q0 -5 -18 -9Z" fill="{CAP}" stroke="{OL}" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M-18 -9C-19 -19 -14 -25 -8 -27C-12 -20 -13 -13 -12 -7.500Z" fill="{CAPd}" opacity=".8"/><path d="M-1 -28Q6 -20 6 -8" stroke="{CAPd}" stroke-width="1.800" fill="none"/>
+<path d="M4 -10Q15 -13 31 -7Q34 -4 30 -3.500Q18 -6 5 -4.500Q1 -7 4 -10Z" fill="{TP}" stroke="{OL}" stroke-width="2.400" stroke-linejoin="round"/>
+<circle cx="-1" cy="-28.500" r="2.300" fill="{TP}" stroke="{OL}" stroke-width="1.800"/><circle cx="-18" cy="-6" r="3.800" fill="{TP}" stroke="{OL}" stroke-width="2"/></g>'''
 def dumb(c,ang=0,s=1):
     return f'<g transform="translate({c[0]} {c[1]}) rotate({ang}) scale({s})">'+rect(-12,-3.5,24,7,ST,STd,2)+rect(-23,-12,12,24,PL,PLd,4)+rect(11,-12,12,24,PL,PLd,4)+'</g>'
 def floor():return '<ellipse cx="160" cy="291" rx="132" ry="8" fill="#e6e8ed"/>'

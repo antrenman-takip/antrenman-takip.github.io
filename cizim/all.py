@@ -19,12 +19,11 @@ def band(pts,w=7):return line(pts,w)+line(pts,w-3.4,BD)
 def loop(h,a,kb=-1,t=.74,wd=34):
     k=ik(h,a,61,57,kb);c=lerp(h,k,t);dx,dy=k[0]-h[0],k[1]-h[1];L=math.hypot(dx,dy);n=(-dy/L*wd/2,dx/L*wd/2);p=[(c[0]-n[0],c[1]-n[1]),(c[0]+n[0],c[1]+n[1])];return line(p,12.5)+line(p,8.5,BD)
 def pad(p,q,w=17):return line([p,q],w)+line([p,q],w-5,PAD)
-# Pads that hold the legs or hips are amber, so they stand out from the dark trousers
-RO,ROd='#ffb400','#d98a00'
+# Everything she sits on, leans on or pushes with her legs is blue, so it stands out from the clothes
+RO,ROd='#4a94f8','#2a68c8'
 def roll_(c,r=17):return f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{r}" fill="{RO}" stroke="{OL}" stroke-width="2.8"/><path d="M{c[0]-r*.72:.1f} {c[1]+r*.3:.1f}A{r*.8} {r*.8} 0 0 0 {c[0]+r*.72:.1f} {c[1]+r*.3:.1f}A{r*.95} {r*.95} 0 0 1 {c[0]-r*.72:.1f} {c[1]+r*.3:.1f}Z" fill="{ROd}"/><circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{r*.3:.1f}" fill="{ST}" stroke="{OL}" stroke-width="2"/>'
 def hpad(p,q,w=17):return line([p,q],w)+line([p,q],w-5,RO)
-# Raise a picture's number here and in index.html when it changes: phones keep files by name
-REV=dict(legext=2,legcurl=2,back=2,abd=2,lat=2)
+REV={}
 def bench(x,y,w,l=285):return bar([(x+16,l),(x+16,y+8)],11)+bar([(x+w-16,l),(x+w-16,y+8)],11)+rect(x,y,w,17,PAD,PADd,8)
 R={}
 def add(n,a,b):R[n+'-1'],R[n+'-2']=svg(a),svg(b)
@@ -128,9 +127,10 @@ def fshoe(a,d):return f'<g transform="translate({a[0]} {a[1]}) scale({d} 1)"><pa
 def fleg(h,k,a,d):
     x=lerp(k,a,.86);return limb(x,a,7,6.5,SK,SKd)+fshoe(a,d)+limb(k,x,14,8.5,LG,LGd,-1)+limb(h,k,20,14.5,LG,LGd,-1)
 def fhead(c):
-    x,y=c;return f'''<g transform="translate({x} {y})"><path d="M10 -14C34 -14 38 8 30 30C26 20 20 12 12 6Z" fill="{HR}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7 12V28H7V12Z" fill="{SKd}" stroke="{OL}" stroke-width="2.2"/><ellipse cx="-16" cy="1" rx="3" ry="4.500" fill="{SK}" stroke="{OL}" stroke-width="2"/><ellipse cx="16" cy="1" rx="3" ry="4.500" fill="{SK}" stroke="{OL}" stroke-width="2"/>
-<path d="M-15 -8Q-16 12 0 19Q16 12 15 -8Q0 -22 -15 -8Z" fill="{SK}" stroke="{OL}" stroke-width="2.4"/><path d="M-17 -1C-22 -28 22 -28 17 -1Q13 -10 4 -13Q-8 -13 -12 -8Q-16 -5 -17 -1Z" fill="{HR}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-9 -19Q0 -24 9 -19" stroke="#7b5444" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<ellipse cx="-6" cy="1" rx="2" ry="2.900" fill="{OL}"/><ellipse cx="6" cy="1" rx="2" ry="2.900" fill="{OL}"/><path d="M-9.500 -4.500Q-6 -7 -3 -4.500M3 -4.500Q6 -7 9.500 -4.500" stroke="{HRd}" stroke-width="1.800" fill="none" stroke-linecap="round"/><path d="M-4 10Q0 13 4 10" stroke="#a5483f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-10" cy="7" r="3" fill="#e98f7d" opacity=".55"/><circle cx="10" cy="7" r="3" fill="#e98f7d" opacity=".55"/></g>'''
+    x,y=c;return f'''<g transform="translate({x} {y})"><path d="M10 -10C32 -12 37 8 30 31C26 21 20 12 12 6Z" fill="{HR}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-7 12V28H7V12Z" fill="{SKd}" stroke="{OL}" stroke-width="2.2"/>
+<ellipse cx="-16.500" cy="3" rx="3.200" ry="4.800" fill="{SK}" stroke="{OL}" stroke-width="2"/><ellipse cx="16.500" cy="3" rx="3.200" ry="4.800" fill="{SK}" stroke="{OL}" stroke-width="2"/><path d="M-15 -8Q-16 12 0 19Q16 12 15 -8Z" fill="{SK}" stroke="{OL}" stroke-width="2.4"/>
+<path d="M-17 -8Q-17 0 -14.500 4Q-13 -3 -9 -7ZM17 -8Q17 0 14.500 4Q13 -3 9 -7Z" fill="{HR}" stroke="{OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-18 -7C-20 -33 20 -33 18 -7Q0 -13 -18 -7Z" fill="{CAP}" stroke="{OL}" stroke-width="2.6" stroke-linejoin="round"/><path d="M-6 -26Q-9 -18 -8 -10M6 -26Q9 -18 8 -10" stroke="{CAPd}" stroke-width="1.800" fill="none"/><path d="M-18 -8Q0 -17 18 -8Q21 -3 16 -3Q0 -10 -16 -3Q-21 -3 -18 -8Z" fill="{TP}" stroke="{OL}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="0" cy="-27" r="2.300" fill="{TP}" stroke="{OL}" stroke-width="1.800"/></g>'''
 def ftorso(cx,y,L):
     q=lambda x,t:f'{cx+x} {y+t*L:.1f}'
     return f'<path d="M{q(-24,0)}Q{q(-12,-.1)} {q(0,-.08)}Q{q(12,-.1)} {q(24,0)}C{q(26,.3)} {q(15,.5)} {q(23,1)}Q{q(0,1.1)} {q(-23,1)}C{q(-15,.5)} {q(-26,.3)} {q(-24,0)}Z" fill="{TP}" stroke="{OL}" stroke-width="2.6" stroke-linejoin="round"/><path d="M{q(-24,0)}C{q(-26,.3)} {q(-15,.5)} {q(-23,1)}H{cx-13}C{q(-9,.6)} {q(-15,.3)} {q(-14,-.04)}Z" fill="{TPd}" opacity=".55"/><path d="M{q(-9,-.08)}Q{q(0,.06)} {q(9,-.08)}" fill="{SKd}" stroke="{OL}" stroke-width="2"/><path d="M{q(-21,.82)}Q{q(0,.9)} {q(21,.82)}L{q(23,1.02)}Q{q(0,1.12)} {q(-23,1.02)}Z" fill="{LG}" stroke="{OL}" stroke-width="2"/>'

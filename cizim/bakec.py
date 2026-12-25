@@ -2,7 +2,7 @@ from all import R,REV
 import io,os
 from PIL import Image
 from playwright.sync_api import sync_playwright as P
-O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','art','');os.makedirs(O,exist_ok=True)
+O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','art3','');os.makedirs(O,exist_ok=True)
 with P() as p:
     g=p.chromium.launch().new_page(viewport={'width':1020,'height':960})
     for e in sorted({k[:-2] for k in R}):
