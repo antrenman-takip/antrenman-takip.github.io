@@ -127,13 +127,13 @@ hcross:['Çapraz Mekik','Yan karın',2,12,15,0,0,'',['Sırtüstü yat, ellerin b
 const X=Object.fromEntries(Object.entries(E).map(([id,[name,tr,sets,lo,hi,inc,first,unit,how,eq='gym',pic=id]])=>[id,{id,name,tr,sets,lo,hi,inc,first,unit,how,eq,pic}]));
 const D={g1:['legpress','rdl','chest','lat','abd','abs'],g2:['goblet','thrust','shoulder','row','legcurl','biceps','triceps'],g3:['bulg','back','incline','lat','legext','abs'],h1:['hgoblet','hbridge','hseat','hpress','hcurl','hcrunch'],h2:['hsquat','hstep','hlunge','hpush','hup','hcross']};
 const DAYS=['g1','g2','g3'],FIRST='g3',PAIR=['biceps','triceps'],HOME=['h1','h2'],isH=d=>HOME.includes(d),dn=d=>(isH(d)?'Ev ':'Gün ')+(String(d)[1]||'');
-const src=(id,n)=>`fig/${X[id].pic}-${n}.webp`,HERO={g1:'chest',g2:'shoulder',g3:'incline',h1:'hrow',h2:'hlunge'};
+const src=(id,n)=>`art/${X[id].pic}-${n}.webp`,HERO={g1:'chest',g2:'shoulder',g3:'incline',h1:'hrow',h2:'hlunge'};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>Number.isFinite(+v)?+v:0,fmt=v=>num(v).toLocaleString('tr-TR',{maximumFractionDigits:1}),kgT=(v,x)=>num(v)?fmt(v)+' kg':x?.eq==='band'?'uzun lastikle':x?.eq==='loop'?'halkayla':x?.eq==='body'?'kendi ağırlığın':'ağırlıksız';
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)},gap=s=>Math.round((pd(ymd(new Date()))-pd(s))/864e5);
 const LS={get(k,f){try{return JSON.parse(localStorage.getItem('koc.'+k))??f}catch{return f}},set(k,v){try{localStorage.setItem('koc.'+k,JSON.stringify(v))}catch{}}};
-const VER=4; // set by release.py
+const VER=5; // set by release.py
 const FRESH={wd:null,step:'home',cmp:7,exd:null,ask:false,per:'w',off:0,cal:null,sel:null,hday:null,day:null,late:[],ok:null,kg:{},rest:0,last:null,pick:false};
 let all=LS.get('all',{}),pend=null,note='',wv=null,werr='',lock=null,ui={...FRESH,...LS.get('ui2',{})},name=LS.get('name',null),draft='',ac=null,delAsk=null;
 // ---- Data
@@ -348,7 +348,7 @@ set(){return`<div class="nav">${B('go','‹','','home','aria-label="Geri"')}<h1>
  <div class="links">${B('rename',(name?'Adın: '+esc(name):'Adını ekle')+ic('go'))}${B('backup','Yedekle'+ic('go'))}${B('look','<span>Güncellemeyi denetle <small class="mut">sürüm '+VER+'</small></span>'+ic('go'))}<label class="lb">Yedekten yükle${ic('go')}<input id="file" type="file" accept=".json,application/json"></label>${ui.ask?'':B('ask','<span class="del">Hesabı sıfırla</span>'+ic('go'))}</div>
  ${note?`<p class="say" role="status">${note}</p>`:''}${pend?`<div class="warn" role="alertdialog"><h2>Yedek yüklensin mi?</h2><p class="mut">Yedekte ${Object.values(pend.all).filter(s=>s.day).length} antrenman var. Bu telefondaki kayıtların yerine geçer.</p><div>${B('norestore','Vazgeç')}${B('restore','Evet, yükle','yes')}</div></div>`:''}
  ${ui.ask?`<div class="warn" role="alertdialog" aria-labelledby="wq"><h2 id="wq">Emin misin?</h2><p class="mut">Tüm antrenmanların, kiloların, takvim planın ve adın silinir. Bu işlem geri alınamaz.</p><div>${B('ask','Vazgeç')}${B('reset','Evet, sıfırla','yes')}</div></div>`:pend?'':'<p class="mut" style="font-size:15px">Sıfırlarsan uygulama ilk günkü gibi boş açılır.</p>'}
- <p id="sync" class="src" style="margin-top:28px"></p><p class="src" style="margin-top:0">Çizimlerin çoğu: <a href="https://github.com/everkinetic/data">Everkinetic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Renkleri değiştirilip dolgu eklendi, aynı lisansla.</p><div class="go">${tabs('')}</div>`}
+ <p id="sync" class="src" style="margin-top:28px"></p><div class="go">${tabs('')}</div>`}
 };
 let shown='';
 function render(){

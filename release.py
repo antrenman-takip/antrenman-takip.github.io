@@ -5,7 +5,7 @@ import json, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 v = json.load(open("version.json"))["v"] + 1 if os.path.exists("version.json") else 4
 files = ["./", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"]
-files += ["font/" + f for f in sorted(os.listdir("font")) if f.endswith("woff2")] + ["fig/" + f for f in sorted(os.listdir("fig"))]
+files += ["font/" + f for f in sorted(os.listdir("font")) if f.endswith("woff2")] + ["art/" + f for f in sorted(os.listdir("art"))]
 def put(name, rx, new):
     s, n = re.subn(rx, lambda m: new, open(name, encoding="utf-8").read(), count=1)
     assert n == 1, name
