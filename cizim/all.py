@@ -178,6 +178,10 @@ def legp1(a):
     b+=pad((44,146),(84,234),20)+pad((88,246),(134,250),18)+bar([m(0),m(34)],12)+plate(m(30),30)
     return body(h,(66,162),(46,130),-34,a,(112,236),kb=-1,eb=-1,foot=-135,back=b,a2=(176,268),foot2=0,w2=(118,232),mid=line([p(-48),p(48)],15)+line([p(-48),p(48)],9.5,ST))
 add('legone',legp1((150,172)),legp1((181,141)))
+def lowr(s,hd,t,w):
+    b=stack(258,64,206)+bar([(76,282),(300,282)],11)+bar([(130,280),(130,226)],11)+rect(96,212,82,17,PAD,PADd,8)+bar([(214,280),(214,150),(186,150)],10)+bar([(236,280),(236,236),sh(w,12,0)],9)
+    return body((132,200),s,hd,t,(206,268),w,eb=1,back=b,w2=sh(w,9,-3),mid=rect(170,112,17,62,RO,ROd,8))+bar([(w[0]+3,w[1]-13),(w[0]+3,w[1]+13)],8)+circ((236,236),6,ST,0)+hand(w)
+add('lowrow',lowr((140,127),(150,92),3,(208,178)),lowr((134,126),(143,91),0,(150,178)))
 if __name__=='__main__':
     ns=sorted({k[:-2] for k in R})
     open('a.html','w').write('<body style="margin:0;background:#fff;font:13px Arial">'+''.join(f'<span style="display:inline-block;width:392px;border:1px solid #eee;box-sizing:border-box"><b>{n}</b><br>'+''.join(R[f'{n}-{i}'].replace('width="960" height="900"','width="192" height="180"') for i in(1,2))+'</span>' for n in ns))

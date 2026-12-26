@@ -114,7 +114,7 @@ goblet:['Goblet Squat','Dambılla çömelme',3,8,12,2,8,'tek dambıl',['Dambıl�
 thrust:['Hip Thrust','Kalça kaldırma',3,8,12,5,20,'bar dahil',['Sırtının üstünü sehpaya yasla, barı kalçana koy.','Topuklarınla it, kalçanı kaldır.','Üstte kalçanı sık, yavaşça in.']],
 shoulder:['Shoulder Press','Omuz itme',3,8,12,2.5,5,'',['Sırtını yasla, tutacaklar omuz hizasında.','Yukarı it.','Yavaşça omuz hizasına indir.']],
 row:['Seated Row','Oturarak çekme',3,8,12,2.5,20,'',['Dizlerin hafif bükülü, sırtın dik otur.','Tutacağı karnına doğru çek.','Kürek kemiklerini sık, yavaşça bırak.']],
-legcurl:['Leg Curl','Bacak bükme',2,12,15,2.5,15,'',['Ayak bileklerin yastığın (çizimde mavi) üstünde olsun.','Topuklarını aşağı ve geriye çek.','Yavaşça başa dön.']],
+legcurl:['Seated Leg Curl','Oturarak bacak bükme',2,12,15,2.5,15,'',['Ayak bileklerin yastığın (çizimde mavi) üstünde olsun.','Topuklarını aşağı ve geriye çek.','Yavaşça başa dön.']],
 biceps:['Biceps Curl','Ön kol bükme',2,12,15,2,4,'her elde',['Dambılları yanında tut, avuçların öne baksın.','Dirseklerin sabit, yukarı kaldır.','Yavaşça indir. Sallanma.']],
 triceps:['Triceps Pushdown','Arka kol itme',2,12,15,2.5,10,'',['Dirseklerini gövdene yapıştır.','Barı aşağı it, kolların düzleşsin.','Yavaşça yukarı bırak.']],
 bulg:['Bulgarian Split Squat','Tek bacak çömelme',3,8,12,2,0,'her elde',['Arka ayağını sehpaya koy.','Ön dizini bükerek dümdüz aşağı in.','Ön topuğunla kalk. Sonra diğer bacak.']],
@@ -125,6 +125,7 @@ legext:['Leg Extension','Bacak uzatma',2,12,15,2.5,15,'',['Yastık (çizimde mav
 mrdl:['Smith Machine RDL','Raylı barla öne eğilme',3,8,12,5,20,'bar dahil',['Raylı barı bacaklarının önünde tut.','Sırtın düz, kalçanı geriye iterek eğil.','Arka bacağın gerilince doğrul.']],
 hack:['Hack Squat','Makinede çömelme',3,8,12,5,20,'',['Sırtını mindere, omuzlarını yastıkların altına yasla.','Ayakların omuz genişliğinde, yavaşça çömel.','Topuklarınla it. Dizlerini tam kilitleme.']],
 mbi:['Biceps Curl Makinesi','Ön kol bükme',2,8,12,2.5,10,'',['Üst kollarını mindere yasla, tutacakları tut.','Dirseklerin sabit, tutacakları kendine çek.','Yavaşça geri bırak.']],
+lowrow:['Low Row Machine','Sırt, alttan çekme',3,8,12,2.5,20,'',['Göğsünü mindere yasla, tutacakları tut.','Dirseklerini geriye çek, tutacaklar karnına gelsin.','Kürek kemiklerini sık, yavaşça bırak.']],
 legone:['Tek Bacak Leg Press','Tek bacakla itme',3,8,12,5,15,'her bacak ayrı',['Bir ayağını plakanın ortasına koy, diğeri yerde.','Dizini bükerek plakayı yavaşça indir.','Topuğunla it. Sonra diğer bacak.']],
 minc:['Incline Chest Press','Üst göğüs itme',3,8,12,2.5,10,'',['Sırtını eğik mindere yasla.','Tutacakları yukarı ve ileri it.','Yavaşça göğüs hizasına indir.']],
 // Home: the last item is the equipment (db, band = long with handles, loop = short ring, body) and the picture's id
@@ -143,7 +144,7 @@ hup:['Lastikle Upright Row','Omuz ve üst sırt',3,12,15,0,0,'',['Lastiğe bas, 
 hkick:['Triceps Kickback','Arka kol',2,12,15,0,2,'her kol ayrı',['Öne eğil, bir elinle destek al.','Dirseğin sabit, kolunu geriye uzat.','Yavaşça geri getir. Sonra diğer kol.'],'db'],
 hcross:['Çapraz Mekik','Yan karın',2,12,15,0,0,'',['Sırtüstü yat, ellerin başının yanında.','Dirseğini karşı dizine yaklaştır.','Yavaşça in, taraf değiştir.'],'body']};
 const X=Object.fromEntries(Object.entries(E).map(([id,[name,tr,sets,lo,hi,inc,first,unit,how,eq='gym',pic=id]])=>[id,{id,name,tr,sets,lo,hi,inc,first,unit,how,eq,pic}]));
-const D={g1:['legpress','mrdl','chest','lat','abd','abs'],g2:['hack','thrust','shoulder','row','legcurl','mbi','triceps'],g3:['legone','back','minc','lat','legext','abs'],h1:['hgoblet','hbridge','hseat','hpress','hcurl','hcrunch'],h2:['hsquat','hstep','hlunge','hpush','hup','hcross']};
+const D={g1:['legpress','legcurl','chest','lat','abd','abs'],g2:['legext','thrust','shoulder','lowrow','legcurl','mbi','triceps'],g3:['legone','back','minc','lat','legext','abs'],h1:['hgoblet','hbridge','hseat','hpress','hcurl','hcrunch'],h2:['hsquat','hstep','hlunge','hpush','hup','hcross']};
 const DAYS=['g1','g2','g3'],FIRST='g3',RP=[8,10,12],HOME=['h1','h2'],isH=d=>HOME.includes(d),dn=d=>(isH(d)?'Ev ':'Gün ')+(String(d)[1]||'');
 const src=(id,n)=>`art3/${X[id].pic}-${n}.webp`,HERO={g1:'chest',g2:'shoulder',g3:'minc',h1:'hrow',h2:'hlunge'};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -151,7 +152,7 @@ const num=v=>Number.isFinite(+v)?+v:0,fmt=v=>num(v).toLocaleString('tr-TR',{maxi
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)},gap=s=>Math.round((pd(ymd(new Date()))-pd(s))/864e5);
 const LS={get(k,f){try{return JSON.parse(localStorage.getItem('koc.'+k))??f}catch{return f}},set(k,v){try{localStorage.setItem('koc.'+k,JSON.stringify(v))}catch{}}};
-const VER=12; // set by release.py
+const VER=13; // set by release.py
 const FRESH={from:null,ed:null,eb:null,how:null,hb:null,ap:false,wd:null,step:'home',cmp:7,exd:null,ask:false,per:'w',off:0,cal:null,sel:null,hday:null,day:null,kg:{},pick:false};
 let all=LS.get('all',{}),pend=null,note='',wv=null,werr='',ui={...FRESH,...LS.get('ui2',{})},name=LS.get('name',null),draft='',delAsk=null;
 // ---- Data
